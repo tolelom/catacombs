@@ -3,10 +3,10 @@ module github.com/tolelom/catacombs
 go 1.26.9
 
 require (
-	github.com/charmbracelet/bubbletea v1.3.10
-	github.com/charmbracelet/lipgloss v1.1.0
+	github.com/charmbracelet/bubbletea v1.3.11
+	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/charmbracelet/ssh v0.0.0-20250128164007-98fd5ae11894
-	github.com/charmbracelet/wish v1.4.7
+	github.com/charmbracelet/wish v1.4.8
 	github.com/gorilla/websocket v1.5.3
 	github.com/muesli/termenv v0.16.0
 	go.etcd.io/bbolt v1.5.0
