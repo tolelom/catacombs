@@ -36,9 +36,9 @@ go run .                # 또는 docker compose up
 
 | 문서 | 내용 |
 |---|---|
-| `ARCHITECTURE.md` | 패키지 구성과 지켜야 할 규칙 |
-| `docs/code-notes.md` | 코드 설계 메모 |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | 패키지 구성과 지켜야 할 규칙 |
+| [docs/code-notes.md](docs/code-notes.md) | 코드 설계 메모 |
 
 ## 기여
 
-빌드·테스트 명령과 배포 흐름은 `CONTRIBUTING.md`에 있습니다.
+빌드·테스트 명령과 배포 흐름은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다.
