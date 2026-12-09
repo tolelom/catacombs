@@ -16,6 +16,10 @@ updates:
       gomod-minor-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    # charmbracelet/ssh는 새 판부터 모듈 경로가 charm.land/ssh라 옛 경로로는 올릴 수 없다(go_module_path_mismatch).
+    # 올리려면 charm.land/wish/v2·bubbletea/v2·lipgloss/v2로 함께 옮겨야 한다.
+    ignore:
+      - dependency-name: "github.com/charmbracelet/ssh"
 
   - package-ecosystem: "docker"
     directory: "/"
