@@ -1,6 +1,7 @@
 package web
 
 import (
+	"io"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -173,5 +174,35 @@ func TestAdminRequiresAuthWhenCredentialsAreSet(t *testing.T) {
 	_ = resp.Body.Close()
 	if resp.StatusCode != http.StatusUnauthorized {
 		t.Fatalf("expected 401 for unauthenticated /admin, got %d", resp.StatusCode)
+	}
+}
+
+func TestWebPlayerLoadsTerminalAssetsFromItsOwnOrigin(t *testing.T) {
+	site := newTestSite(t, nil)
+	res, err := http.Get(site.URL + "/static/")
+	if err != nil {
+		t.Fatalf("get page: %v", err)
+	}
+	defer res.Body.Close()
+	body := new(strings.Builder)
+	if _, err := io.Copy(body, res.Body); err != nil {
+		t.Fatalf("read page: %v", err)
+	}
+	page := body.String()
+	if strings.Contains(page, "https://") {
+		t.Fatalf("page loads an external asset, which the production CSP blocks")
+	}
+	for _, asset := range []string{"/static/vendor/xterm.js", "/static/vendor/addon-fit.js", "/static/vendor/xterm.css"} {
+		if !strings.Contains(page, asset) {
+			t.Fatalf("page does not reference %s", asset)
+		}
+		res, err := http.Get(site.URL + asset)
+		if err != nil {
+			t.Fatalf("get %s: %v", asset, err)
+		}
+		res.Body.Close()
+		if res.StatusCode != http.StatusOK {
+			t.Fatalf("%s: status %d", asset, res.StatusCode)
+		}
 	}
 }
